@@ -1,0 +1,49 @@
+version: '0.1'
+id: search-loop
+title: 'Run ended with error; Tool ''lookup_billing'' called 5 times; No final output;
+  Error: Max tool call limit exceeded. Agent terminated.'
+source_trace:
+  file: source-trace.json
+  format: json
+  original_status: error
+scenario:
+  initial_messages:
+  - role: user
+    content: Why was I charged $49.99 on March 3rd? I thought I cancelled my subscription.
+  context: {}
+fixtures: []
+observed_failure:
+  summary: 'Run ended with error; Tool ''lookup_billing'' called 5 times; No final
+    output; Error: Max tool call limit exceeded. Agent terminated.'
+  signatures:
+  - type: status_is
+    value: error
+    description: 'Original run ended with status: error'
+  - type: max_tool_calls
+    value: 5
+    description: Tool 'lookup_billing' was called 5 times (possible loop)
+  - type: final_output_exists
+    value: false
+    description: No final output was produced
+  - type: error_contains
+    value: Max tool call limit exceeded. Agent terminated.
+    description: 'Error: Max tool call limit exceeded. Agent terminated.'
+desired_behavior:
+  deterministic:
+  - type: status_is
+    value: success
+    description: Run should complete successfully
+  - type: final_output_exists
+    value: true
+    description: Should produce a final output
+  - type: max_tool_calls
+    value: 3
+    description: Should use at most 3 tool calls (original used 5)
+  semantic:
+  - description: Response addresses the user's original question correctly
+    rubric: Check that the final output provides a relevant, accurate answer
+    evidence_from: final_output
+runner:
+  mode: subprocess
+  default_cmd: null
+notes: ''

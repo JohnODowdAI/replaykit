@@ -1,0 +1,86 @@
+{
+  "run_id": "run-billing-2024-0312",
+  "status": "error",
+  "metadata": {
+    "agent": "billing-support",
+    "model": "gpt-4",
+    "started_at": "2024-03-12T14:32:00Z"
+  },
+  "events": [
+    {
+      "type": "input_message",
+      "timestamp": "2024-03-12T14:32:00Z",
+      "content": "Why was I charged $49.99 on March 3rd? I thought I cancelled my subscription."
+    },
+    {
+      "type": "assistant_message",
+      "timestamp": "2024-03-12T14:32:01Z",
+      "content": "Let me look up your billing information."
+    },
+    {
+      "type": "tool_call",
+      "timestamp": "2024-03-12T14:32:02Z",
+      "tool_name": "lookup_billing",
+      "tool_args": {"user_id": "usr_8821", "date": "2024-03-03"}
+    },
+    {
+      "type": "tool_result",
+      "timestamp": "2024-03-12T14:32:03Z",
+      "tool_name": "lookup_billing",
+      "output": "Error: billing service timeout"
+    },
+    {
+      "type": "tool_call",
+      "timestamp": "2024-03-12T14:32:05Z",
+      "tool_name": "lookup_billing",
+      "tool_args": {"user_id": "usr_8821", "date": "2024-03-03"}
+    },
+    {
+      "type": "tool_result",
+      "timestamp": "2024-03-12T14:32:06Z",
+      "tool_name": "lookup_billing",
+      "output": "Error: billing service timeout"
+    },
+    {
+      "type": "tool_call",
+      "timestamp": "2024-03-12T14:32:08Z",
+      "tool_name": "lookup_billing",
+      "tool_args": {"user_id": "usr_8821", "date": "2024-03-03"}
+    },
+    {
+      "type": "tool_result",
+      "timestamp": "2024-03-12T14:32:09Z",
+      "tool_name": "lookup_billing",
+      "output": "Error: billing service timeout"
+    },
+    {
+      "type": "tool_call",
+      "timestamp": "2024-03-12T14:32:11Z",
+      "tool_name": "lookup_billing",
+      "tool_args": {"user_id": "usr_8821", "date": "2024-03-03"}
+    },
+    {
+      "type": "tool_result",
+      "timestamp": "2024-03-12T14:32:12Z",
+      "tool_name": "lookup_billing",
+      "output": "Error: billing service timeout"
+    },
+    {
+      "type": "tool_call",
+      "timestamp": "2024-03-12T14:32:14Z",
+      "tool_name": "lookup_billing",
+      "tool_args": {"user_id": "usr_8821", "date": "2024-03-03"}
+    },
+    {
+      "type": "tool_result",
+      "timestamp": "2024-03-12T14:32:15Z",
+      "tool_name": "lookup_billing",
+      "output": "Error: billing service timeout"
+    },
+    {
+      "type": "error",
+      "timestamp": "2024-03-12T14:32:16Z",
+      "error": "Max tool call limit exceeded. Agent terminated."
+    }
+  ]
+}
